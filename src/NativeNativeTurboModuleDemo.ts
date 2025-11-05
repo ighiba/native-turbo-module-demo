@@ -1,14 +1,25 @@
 import type { TurboModule } from 'react-native';
 import { TurboModuleRegistry } from 'react-native';
 
-export interface Spec extends TurboModule {
-  multiply(a: number, b: number): number;
+import type { EventEmitter } from 'react-native/Libraries/Types/CodegenTypes';
 
-  /** Returns generated text */
-  generateText(): string;
+export interface Spec extends TurboModule {
+  /** Emits when the timer fires */
+  readonly emitOnTimerFired: EventEmitter<void>;
 
   /** Schedules a timer for the given number of seconds */
   scheduleTimer(seconds: number): void;
+
+  /** Generates a static string for demo purposes */
+  generateText(): string;
 }
 
-export default TurboModuleRegistry.getEnforcing<Spec>('NativeTurboModuleDemo');
+const NativeTurboModuleDemo = TurboModuleRegistry.getEnforcing<Spec>(
+  'NativeTurboModuleDemo'
+);
+
+export const NativeTurboModule = {
+  emitOnTimerFired: NativeTurboModuleDemo.emitOnTimerFired,
+  scheduleTimer: NativeTurboModuleDemo.scheduleTimer,
+  generateText: NativeTurboModuleDemo.generateText,
+};

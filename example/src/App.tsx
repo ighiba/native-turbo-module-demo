@@ -1,9 +1,11 @@
-import { Text, View, StyleSheet, Button } from 'react-native';
-import { generateText, scheduleTimer } from 'native-turbo-module-demo';
+import { Text, View, StyleSheet, Button, Alert } from 'react-native';
+import { NativeTurboModule } from '../../src/NativeNativeTurboModuleDemo';
 import React from 'react';
 
 export default function App() {
-  const [nativeText, setNativeText] = React.useState(generateText());
+  const [nativeText, setNativeText] = React.useState(
+    NativeTurboModule.generateText()
+  );
 
   return (
     <View style={styles.container}>
@@ -13,11 +15,11 @@ export default function App() {
       </Text>
       <Button
         title="Generate text"
-        onPress={() => setNativeText(generateText())}
+        onPress={() => setNativeText(NativeTurboModule.generateText())}
       />
       <Button
-        title="Schedule timer (1 second)"
-        onPress={() => scheduleTimer(1)}
+        title="Schedule native timer (1 second)"
+        onPress={() => NativeTurboModule.scheduleTimer(1)}
       />
     </View>
   );
@@ -30,4 +32,8 @@ const styles = StyleSheet.create({
     color: 'black',
     textAlign: 'center',
   },
+});
+
+NativeTurboModule.emitOnTimerFired(() => {
+  Alert.alert('Native timer fired');
 });

@@ -1,21 +1,15 @@
-#import "NativeTurboModuleDemo.h"
+#import "NativeAppModule.h"
 #import "NativeTurboModuleDemo-Swift.h"
 
 @implementation NativeTurboModuleDemo
 RCT_EXPORT_MODULE()
 
-- (NSNumber *)multiply:(double)a b:(double)b {
-    NSNumber *result = @(a * b);
-
-    return result;
-}
-
 - (NSString *)generateText {
-  return [NativeTextGenerator generateText];
+  return [NativeAppModule generateText];
 }
 
 - (void)scheduleTimer:(double)seconds {
-  [[NativeTimer shared] scheduleTimerWithSeconds:(NSInteger)seconds];
+  [NativeAppModule scheduleTimerWithSeconds:seconds];
 }
 
 - (std::shared_ptr<facebook::react::TurboModule>)getTurboModule:
